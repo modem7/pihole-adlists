@@ -1,0 +1,24 @@
+name: False positive
+description: Something is blocked that should not be
+labels: ["false-positive"]
+assignees: ["modem7"]
+body:
+  - type: input
+    id: domain
+    attributes:
+      label: Blocked domain
+    validations:
+      required: true
+  - type: input
+    id: list
+    attributes:
+      label: Which list blocked it
+      description: Search the domain in Pi-hole under Lists, or check the query log.
+    validations:
+      required: false
+  - type: textarea
+    id: broke
+    attributes:
+      label: What stopped working
+    validations:
+      required: true
