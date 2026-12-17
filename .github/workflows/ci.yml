@@ -18,3 +18,5 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Generated files are up to date
         run: python3 tools/build.py --check
+      - name: Lint list data
+        run: python3 tools/lint.py
