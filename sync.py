@@ -96,7 +96,19 @@ def load_local(path):
     unknown = set(data) - {"block", "allow", "regex_deny"}
     if unknown:
         raise SyncError(f"unknown key in {path}: {', '.join(sorted(unknown))}")
+    for key, value in data.items():
+        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+            raise SyncError(f"{key} in {path} must be a list of strings")
     return data
+
+
+def exact_domain(name):
+    """The form Pi-hole stores: lower case, with international names in punycode."""
+    name = name.lower()
+    try:
+        return name.encode("idna").decode("ascii")
+    except UnicodeError:
+        return name
 
 
 @dataclass
@@ -111,18 +123,19 @@ class Desired:
 
 def build_desired(entries, profile, allow, regex_deny, local):
     blocks = {e["url"]: (e["name"], MARKER) for e in entries if profile in e["profiles"]}
-    known = {e["url"] for e in entries}
+    names = {e["url"]: e["name"] for e in entries}
+    known = set(names)
     domains = {
-        "allow": {d.lower(): MARKER for d in allow},
+        "allow": {exact_domain(d): MARKER for d in allow},
         "regex_deny": {d: MARKER for d in regex_deny},
     }
     if local is not None:
         for url in local.get("block", []):
-            if url not in known:
-                blocks[url] = ("Local list", LOCAL_MARKER)
-                known.add(url)
+            # A repository list named here is wanted whatever the profile says.
+            blocks.setdefault(url, (names[url], MARKER) if url in names else ("Local list", LOCAL_MARKER))
+            known.add(url)
         for domain in local.get("allow", []):
-            domains["allow"].setdefault(domain.lower(), LOCAL_MARKER)
+            domains["allow"].setdefault(exact_domain(domain), LOCAL_MARKER)
         for regex in local.get("regex_deny", []):
             domains["regex_deny"].setdefault(regex, LOCAL_MARKER)
     if not blocks:
@@ -137,7 +150,7 @@ def build_desired(entries, profile, allow, regex_deny, local):
 class Change:
     target: str  # "list", "allow" or "regex_deny"
     item: str  # list address or domain
-    verbs: tuple  # ("add",), ("remove",) or any of adopt/enable/disable
+    verbs: tuple  # ("add",), ("remove",) or any of adopt/mark/enable/disable
     comment: str = ""
     enabled: bool = True
     groups: list = field(default_factory=lambda: [0])
@@ -170,6 +183,11 @@ def _diff(target, live, wanted, known, has_local, adopt):
         else:
             changes.append(Change(target, item, ("remove",)))
             continue
+        if item in wanted and not verbs and wanted[item][1] not in comment:
+            # Moved between the repository and the local file.
+            plain = comment.replace(MARKER, "").replace(LOCAL_MARKER, "").strip()
+            comment = f"{plain} {wanted[item][1]}".strip()
+            verbs.append("mark")
         if want_enabled != enabled:
             verbs.append("enable" if want_enabled else "disable")
         if verbs:
@@ -193,7 +211,7 @@ def plan(desired, lists, domains, adopt=False):
         live = {}
         for record in domains:
             if record.get("type") == kind_type and record.get("kind") == kind:
-                key = record["domain"].lower() if kind == "exact" else record["domain"]
+                key = exact_domain(record["domain"]) if kind == "exact" else record["domain"]
                 live[key] = record
         wanted = {d: ("", m) for d, m in desired.domains[target].items()}
         more, count = _diff(target, live, wanted, set(wanted), desired.has_local, adopt)
@@ -204,7 +222,7 @@ def plan(desired, lists, domains, adopt=False):
 
 def needs_gravity(changes, lists):
     """Gravity is needed when the set of active lists changes, or one was never fetched."""
-    if any(c.target == "list" and set(c.verbs) - {"adopt"} for c in changes):
+    if any(c.target == "list" and set(c.verbs) - {"adopt", "mark"} for c in changes):
         return True
     return any(r.get("enabled") and r.get("status") == 0 and is_managed(r.get("comment") or "")
                for r in lists)
@@ -213,7 +231,8 @@ def needs_gravity(changes, lists):
 # --- export -------------------------------------------------------------------
 
 PRIVATE_SUFFIXES = (".local", ".lan", ".home", ".internal", ".home.arpa", ".localdomain", ".test",
-                    ".corp", ".intranet", ".private", ".localnet", ".fritz.box", ".ts.net")
+                    ".corp", ".intranet", ".private", ".localnet", ".fritz.box", ".ts.net",
+                    ".localhost", ".hole", ".nip.io", ".sslip.io")
 # Long hex runs and UUIDs in a path are usually access keys.
 KEY_LIKE = re.compile(r"[0-9a-fA-F]{32,}|[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 
@@ -245,13 +264,14 @@ def export_catalogue(entries, lists, local):
     """Make the standard profile match the enabled block lists on a Pi-hole.
 
     Returns (entries, added, dropped, skipped). Live comments are never copied.
+    A list that is not enabled leaves the standard profile but keeps its entry.
     """
     hidden = set((local or {}).get("block", []))
+    hidden |= {r["address"] for r in lists if LOCAL_MARKER in (r.get("comment") or "")}
     live, skipped = [], []
     for record in lists:
         url = record["address"]
-        comment = record.get("comment") or ""
-        if not record.get("enabled") or url in hidden or LOCAL_MARKER in comment:
+        if not record.get("enabled") or url in hidden:
             continue
         reason = private_reason(url)
         if reason:
@@ -263,10 +283,11 @@ def export_catalogue(entries, lists, local):
     by_url = {e["url"]: e for e in entries}
     result, added, dropped = [], [], []
     for url, entry in by_url.items():
-        if "standard" in entry["profiles"] and url not in live:
+        # Private entries say nothing about what the repository should hold.
+        if "standard" in entry["profiles"] and url not in live and url not in hidden:
             dropped.append(url)
-        else:
-            result.append(entry)
+            entry = {**entry, "profiles": ["strict"]}
+        result.append(entry)
     for url in live:
         entry = by_url.get(url)
         if entry is None:
@@ -429,7 +450,11 @@ def sync_one(pihole, desired, args):
     if not args.apply:
         print(f"  {len(changes)} changes (dry run, use --apply)" if changes else "  No changes.")
         return
-    pihole.apply(changes)
+    try:
+        pihole.apply(changes)
+    except SyncError:
+        print("  Some changes may have been made. Run again with --apply --gravity.", file=sys.stderr)
+        raise
     print(f"  Applied {len(changes)} changes." if changes else "  No changes.")
     if needs_gravity(changes, pihole.lists()) or args.gravity:
         print("  Updating gravity, this can take several minutes...")
@@ -444,7 +469,7 @@ def export(pihole, args, local, root=ROOT):
     for url in added:
         print(f"  added    {url}")
     for url in dropped:
-        print(f"  dropped  {url}")
+        print(f"  dropped  {url} (from standard; its entry is kept under strict)")
     for url, reason in skipped:
         print(f"  skipped  {url} ({reason})")
     (root / "lists.toml").write_text(dump_catalogue(entries), encoding="utf-8", newline="\n")
@@ -459,7 +484,7 @@ def parse_args(argv):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="make the changes, then update gravity")
     mode.add_argument("--export", action="store_true", help="write lists.toml and Blocklist.txt from the Pi-hole")
-    parser.add_argument("--adopt", action="store_true", help="mark existing entries that are also in the repository")
+    parser.add_argument("--adopt", action="store_true", help="mark existing entries that are also in the repository, and manage them")
     parser.add_argument("--profile", choices=PROFILES, default="standard")
     parser.add_argument("--local", default=None, metavar="FILE", help="private overlay file (default: PIHOLE_LOCAL, else local.toml if present)")
     parser.add_argument("--insecure", action="store_true", help="accept a self-signed certificate")

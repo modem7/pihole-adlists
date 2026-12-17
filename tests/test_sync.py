@@ -92,6 +92,19 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(verbs, {"new.example.com": ("add",), r"^ads\.": ("add",),
                                  "old.example.com": ("remove",)})
 
+    def test_international_domains_match_what_pihole_stores(self):
+        stored = [{"type": "allow", "kind": "exact", "domain": "xn--bcher-kva.example.com", "enabled": True,
+                   "comment": sync.MARKER}]
+        live = [record(A, sync.MARKER), record(B, sync.MARKER)]
+        self.assertEqual(plan(desired(allow=["B\u00fccher.example.com"]), live, stored)[0], {})
+
+    def test_local_file_overrides_profile_and_moves_the_marker(self):
+        entries = [entry(A, "light", "standard"), entry(B)]
+        live = [record(A, sync.MARKER), record(B, sync.MARKER)]
+        self.assertEqual(plan(desired(entries, "light", local={"block": [B]}), live)[0], {})
+        verbs, changes, _ = plan(desired([entry(A)], local={"block": [B]}), live)
+        self.assertEqual((verbs, changes[0].comment), ({B: ("mark",)}, sync.LOCAL_MARKER))
+
     def test_empty_profile_is_refused(self):
         with self.assertRaises(sync.SyncError):
             desired([entry(A)], "light")
@@ -148,7 +161,7 @@ class ExportTests(unittest.TestCase):
                     "http://nas/x", "http://nas.lan/x", "http://pi.hole.local./x", "https://u:p@example.com/x",
                     "https://example.com/x?key=1", "https://example.com/" + "a1" * 20 + "/x",
                     "https://example.com/1b4e28ba-2fa1-11d2-883f-0016d3cca427/x", "https://example.com/x#k",
-                    "http://box.fritz.box/x", "http://nas.tail1234.ts.net/x"]:
+                    "http://box.fritz.box/x", "http://pi.hole/x", "http://10.0.0.1.nip.io/x", "http://nas.tail1234.ts.net/x"]:
             self.assertIsNotNone(sync.private_reason(url), url)
         self.assertIsNone(sync.private_reason(A))
 
@@ -157,10 +170,16 @@ class ExportTests(unittest.TestCase):
                 record("https://other.example.org/l", sync.LOCAL_MARKER), record(B, enabled=False)]
         entries, added, dropped, skipped = sync.export_catalogue(
             [entry(A), entry(B)], live, {"block": [MINE]})
-        self.assertEqual(sorted(e["url"] for e in entries), [A, C])
+        self.assertEqual(sorted(e["url"] for e in entries), [A, B, C])
+        self.assertEqual({e["url"]: e["profiles"] for e in entries}[B], ["strict"])
         self.assertEqual((added, dropped), ([C], [B]))
         self.assertEqual([url for url, _ in skipped], ["http://192.168.1.2/list"])
         self.assertNotIn("secret note", sync.dump_catalogue(entries))
+
+    def test_export_keeps_entries_that_are_private_on_this_pihole(self):
+        live = [record(A), record(B, sync.LOCAL_MARKER)]
+        entries, _, dropped, _ = sync.export_catalogue([entry(A), entry(B), entry(C)], live, {"block": [C]})
+        self.assertEqual((sorted(e["url"] for e in entries), dropped), ([A, B, C], []))
 
     def test_export_with_nothing_enabled_is_refused(self):
         with self.assertRaises(sync.SyncError):
