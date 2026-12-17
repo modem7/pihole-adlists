@@ -6,55 +6,107 @@
 [![Issues](https://img.shields.io/github/issues/modem7/pihole-adlists)](https://github.com/modem7/pihole-adlists/issues)
 [![Stars](https://img.shields.io/github/stars/modem7/pihole-adlists?style=flat)](https://github.com/modem7/pihole-adlists/stargazers)
 
-The adlist URLs I use with [Pi-hole](https://github.com/pi-hole/pi-hole) to block malware, phishing, spam, advertising and tracking domains.
+Ready-made blocklists for [Pi-hole](https://pi-hole.net/), covering adverts, tracking, malware and scam sites. They are the lists I use myself.
 
-- [What is included](#what-is-included)
-- [Quick start](#quick-start)
-- [Copy and paste instead](#copy-and-paste-instead)
-- [Profiles and false positives](#profiles-and-false-positives)
-- [Allowlist, regex and private entries](#allowlist-regex-and-private-entries)
-- [List sizes](#list-sizes)
-- [Things to be aware of](#things-to-be-aware-of)
-- [Contributing](#contributing)
-- [Licence](#licence)
+**New to Pi-hole?** Pi-hole blocks unwanted websites for every device on your home network. It decides what to block using *blocklists* (also called *adlists*): web addresses of files that name unwanted domains. This repository is a collection of those addresses, so you do not have to find them yourself.
 
-## What is included
+## Choose how to add them
 
-[`lists.toml`](lists.toml) describes every list: what it is, its upstream project, its licence, its profiles and how likely it is to cause false positives. [`Blocklist.txt`](Blocklist.txt) is generated from it.
+| | Good for | You need |
+|---|---|---|
+| [**Copy and paste**](#copy-and-paste) | Most people, especially beginners | A web browser |
+| [**The sync script**](#keep-it-up-to-date-with-the-script) | Keeping Pi-hole in step when the lists here change | Python 3.11 or later |
 
-| Category | What it blocks | Why | Sources include |
-|---|---|---|---|
-| `ads` | Advert servers | Less clutter and bandwidth | StevenBlack, AdAway, AdGuard, EasyList, Peter Lowe, Disconnect |
-| `tracking` | Analytics and telemetry | Privacy | EasyPrivacy, NoTrack, WindowsSpyBlocker, Block List Project |
-| `malware` | Malware, ransomware and cryptomining hosts | Protects devices that cannot protect themselves | RPiList, Prigent, ShadowWhisperer, NoTrack |
-| `phishing-scam` | Phishing, fraud, scam and spam sites | Stops people reaching them | Phishing Army, KADhosts, Block List Project, StopForumSpam |
+Also on this page: [something stopped working](#something-stopped-working), [what is included](#what-is-included), [list sizes](#list-sizes), [contributing](#contributing).
 
-The lists are maintained by other people and each has its own licence and terms. Some are for non-commercial use only; check `lists.toml` before using them at work.
+## Copy and paste
 
-## Quick start
+These steps and screenshots are for Pi-hole **v6**. You need Pi-hole already installed ([installation guide](https://docs.pi-hole.net/main/basic-install/)).
 
-`sync.py` applies the lists to Pi-hole **v6**. It needs Python 3.11 or later and no packages; [uv](https://docs.astral.sh/uv/) works too (`uv run sync.py`).
+### 1. Copy the list addresses
 
-1. In Pi-hole, create an app password: **Settings > Web interface / API** (expert mode) **> Configure app password**.
-2. Get the repository and add your settings:
+Open one of these, then select all (`Ctrl+A`, or `Cmd+A` on a Mac) and copy.
 
-   ```bash
-   git clone https://github.com/modem7/pihole-adlists.git
-   cd pihole-adlists
-   cp .env.example .env   # then set PIHOLE_URL and PIHOLE_APP_PASSWORD
-   ```
+- [**Standard list**](https://raw.githubusercontent.com/modem7/pihole-adlists/master/Blocklist.txt): what I use. Millions of domains.
+- [**Light list**](https://raw.githubusercontent.com/modem7/pihole-adlists/master/light.txt): a few well-known lists, less likely to break websites. A good first choice, or for older hardware.
 
-3. See what would change (nothing is altered):
+### 2. Add them to Pi-hole
 
-   ```bash
-   python3 sync.py
-   ```
+Open your Pi-hole web page (usually <http://pi.hole/admin>) and log in. Click **Lists** in the menu, paste into the **Address** box, then click **Add blocklist**.
 
-4. Apply it. Gravity is updated afterwards, which can take several minutes:
+![The Lists page, with the Address box filled in and the Add blocklist button highlighted](docs/images/1-add-lists.png)
 
-   ```bash
-   python3 sync.py --apply
-   ```
+> Pi-hole may then say *Some blocklists could not be added*. That is normal if a list is already there, and Pi-hole includes the StevenBlack list when it is installed. The others are still added.
+
+### 3. Update gravity
+
+Adding a list does not download it. *Gravity* is Pi-hole's name for its database of blocked domains. Click **Tools > Update Gravity**, then **Update**.
+
+![The Update Gravity page showing a success message](docs/images/2-update-gravity.png)
+
+This can take several minutes. Leave the page open until it shows **Success!**. That is it: your network is now using the lists.
+
+<details>
+<summary>Prefer the command line?</summary>
+
+```bash
+pihole -g
+```
+
+If Pi-hole runs in Docker, use `docker exec <container name> pihole -g`.
+
+</details>
+
+## Something stopped working?
+
+Blocklists sometimes block something you want.
+
+1. Click **Query Log** in Pi-hole, try the website or app again, and look for domains marked as blocked.
+2. To see which list is responsible, search for the domain under **Tools > Search Lists**.
+3. Click **Domains**, enter the domain, then click **Add to allowed domains**.
+
+![The Domains page, with a domain entered and the Add to allowed domains button highlighted](docs/images/4-allow-domain.png)
+
+If you think the block is a mistake, [tell me](https://github.com/modem7/pihole-adlists/issues/new/choose) so it can be looked at.
+
+## Keep it up to date with the script
+
+Copy and paste is a one-off: it does not pick up later changes to the lists here. `sync.py` does. Run it on any computer that can reach your Pi-hole (v6). It needs no extra packages; [uv](https://docs.astral.sh/uv/) works too (`uv run sync.py`).
+
+### 1. Create an app password
+
+This is a separate password for programs. In Pi-hole, open **Settings > Web interface / API**, switch **Basic** to **Expert** at the top right, then click **Configure app password**. Copy the password before you enable it, as it is shown only then.
+
+![The API settings page in Expert mode, with Configure app password highlighted](docs/images/3-app-password.png)
+
+### 2. Download and configure
+
+```bash
+git clone https://github.com/modem7/pihole-adlists.git
+cd pihole-adlists
+cp .env.example .env
+```
+
+Open `.env` in a text editor and fill in `PIHOLE_URL` and `PIHOLE_APP_PASSWORD`.
+
+### 3. Preview, then apply
+
+See what would change. Nothing is altered:
+
+```bash
+python3 sync.py
+```
+
+Apply it. This also updates gravity:
+
+```bash
+python3 sync.py --apply
+```
+
+If you already pasted the lists in, add `--adopt` to both commands so the script manages them.
+
+<details>
+<summary>All options, what the script may change, several Pi-holes and scheduling</summary>
 
 | Option | Effect |
 |---|---|
@@ -67,8 +119,6 @@ The lists are maintained by other people and each has its own licence and terms.
 
 **What it may change.** Lists and domains it adds get `[pihole-adlists]` in their comment. It only disables or removes entries with that marker, so anything you added yourself is left alone. A marked entry is disabled if the chosen profile does not include it, and removed once it leaves the repository. Entries from `local.toml` are marked `[pihole-adlists:local]` instead, and a run without that file leaves them in place. If you disable a marked list by hand, the next `--apply` enables it again.
 
-**If you already pasted the lists in**, run `python3 sync.py --adopt` to preview, then add `--apply`.
-
 **Several Pi-holes:** set `PIHOLE_URL=http://one,http://two`, with one password for all or one each in the same order.
 
 **Scheduling.** For example, a weekly run from cron, pulling the latest lists first:
@@ -79,31 +129,22 @@ The lists are maintained by other people and each has its own licence and terms.
 
 A scheduled run applies whatever the repository holds that week, including removals.
 
-## Copy and paste instead
-
-1. Open the [raw blocklist](https://raw.githubusercontent.com/modem7/pihole-adlists/master/Blocklist.txt) (or the [light one](https://raw.githubusercontent.com/modem7/pihole-adlists/master/light.txt)) and copy all of it.
-2. In the Pi-hole web interface, open **Lists** (called **Adlists** in Pi-hole v5).
-3. Paste the URLs into the **Address** box and add them as blocklists.
-4. Update Gravity from **Tools > Update Gravity**, or run:
-
-   ```bash
-   pihole -g
-   ```
-
-<details>
-<summary>Screenshots (Pi-hole v5)</summary>
-
-Adding the lists:
-
-![Adding adlists in the Pi-hole web interface](https://github.com/modem7/pihole-adlists/assets/4349962/438ff833-ae5f-4504-a836-a88a1b87232b)
-
-Updating Gravity:
-
-![Updating Gravity in the Pi-hole web interface](https://github.com/modem7/pihole-adlists/assets/4349962/c9a7ce05-359f-4764-a5f1-8abdf1e40106)
-
 </details>
 
-## Profiles and false positives
+## What is included
+
+| Category | What it blocks | Why | Sources include |
+|---|---|---|---|
+| `ads` | Advert servers | Less clutter and bandwidth | StevenBlack, AdAway, AdGuard, EasyList, Peter Lowe, Disconnect |
+| `tracking` | Analytics and telemetry | Privacy | EasyPrivacy, NoTrack, WindowsSpyBlocker, Block List Project |
+| `malware` | Malware, ransomware and cryptomining hosts | Protects devices that cannot protect themselves | RPiList, Prigent, ShadowWhisperer, NoTrack |
+| `phishing-scam` | Phishing, fraud, scam and spam sites | Stops people reaching them | Phishing Army, KADhosts, Block List Project, StopForumSpam |
+
+[`lists.toml`](lists.toml) describes every list: what it is, its upstream project, its licence, its profiles and how likely it is to cause false positives. The lists are maintained by other people and each has its own licence and terms. Some are for non-commercial use only; check before using them at work.
+
+## Profiles
+
+With the script, pick one using `--profile`.
 
 | Profile | Lists | For |
 |---|---|---|
@@ -111,14 +152,19 @@ Updating Gravity:
 | `standard` | Everything in `Blocklist.txt` | The default |
 | `strict` | Currently the same as `standard` | Room for more aggressive lists |
 
-`fp_risk` in `lists.toml` is a judgement, not a measurement. The one list marked `high` is the YouTube advert list, which can stop videos playing. If something breaks, check the Pi-hole query log to see which list blocked it, then allow the domain.
+`fp_risk` in `lists.toml` is a judgement, not a measurement. The one list marked `high` is the YouTube advert list, which can stop videos playing.
 
-## Allowlist, regex and private entries
+## Your own additions
 
 - [`allowlist.txt`](allowlist.txt) (exact domains) and [`regex-deny.txt`](regex-deny.txt) are curated by hand, synced by `sync.py` and never written by `--export`.
 - For your own entries, copy `local.example.toml` to `local.toml`. It is ignored by git, applied by `sync.py` and never written back to the repository.
 
 ## List sizes
+
+How many domains each list holds, and how many it alone provides.
+
+<details>
+<summary>Show the table</summary>
 
 <!-- stats:start -->
 Measured 2026-12-17: 55 lists, 4,243,277 distinct domains in the standard profile. *Only here* counts domains that no other list in the profile has.
@@ -183,6 +229,8 @@ Measured 2026-12-17: 55 lists, 4,243,277 distinct domains in the standard profil
 <!-- stats:end -->
 
 Regenerate with `python3 tools/health.py --update-readme`.
+
+</details>
 
 ## Things to be aware of
 
