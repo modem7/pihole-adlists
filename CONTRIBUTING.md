@@ -3,7 +3,7 @@
 ## Issues
 
 - Search existing issues before opening a new one.
-- Use the provided templates for bug reports and feature requests.
+- Use the provided templates for bug reports, feature requests, false positives and dead lists.
 
 ## Pull Requests
 

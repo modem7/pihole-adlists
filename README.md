@@ -63,9 +63,9 @@ The lists are maintained by other people and each has its own licence and terms.
 | `--insecure` | Accept a self-signed certificate on `https://` |
 | `--local FILE` | Use a different private overlay file |
 | `--gravity` | With `--apply`, update gravity even if nothing changed |
-| `--export` | Write `lists.toml` and `Blocklist.txt` from your Pi-hole (for maintaining a fork) |
+| `--export` | Write `lists.toml`, `Blocklist.txt` and `light.txt` from your Pi-hole (for maintaining a fork) |
 
-**What it may change.** Lists and domains it adds get `[pihole-adlists]` in their comment. It only disables or removes entries with that marker, so anything you added yourself is left alone. A marked entry is disabled if the chosen profile does not include it, and removed once it leaves the repository. If you disable a marked list by hand, the next `--apply` enables it again.
+**What it may change.** Lists and domains it adds get `[pihole-adlists]` in their comment. It only disables or removes entries with that marker, so anything you added yourself is left alone. A marked entry is disabled if the chosen profile does not include it, and removed once it leaves the repository. Entries from `local.toml` are marked `[pihole-adlists:local]` instead, and a run without that file leaves them in place. If you disable a marked list by hand, the next `--apply` enables it again.
 
 **If you already pasted the lists in**, run `python3 sync.py --adopt` to preview, then add `--apply`.
 
