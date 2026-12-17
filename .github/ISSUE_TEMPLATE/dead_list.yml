@@ -1,0 +1,24 @@
+name: Dead or stale list
+description: A list is gone, empty or no longer updated
+labels: ["dead-list"]
+assignees: ["modem7"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: List URL
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What is wrong with it
+      description: For example the HTTP status or the date of the last update.
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Possible replacement
+    validations:
+      required: false
