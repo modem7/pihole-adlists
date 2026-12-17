@@ -475,7 +475,7 @@ def export(pihole, args, local, root=ROOT):
     (root / "lists.toml").write_text(dump_catalogue(entries), encoding="utf-8", newline="\n")
     for name, text in render_generated(entries).items():
         (root / name).write_text(text, encoding="utf-8", newline="\n")
-    print("Written. Review 'git diff' before committing; new entries need a category and licence.")
+    print("Written. Review 'git diff' before committing; new entries need a category, upstream, licence and description.")
 
 
 def parse_args(argv):
@@ -483,7 +483,7 @@ def parse_args(argv):
                                      epilog="Reads PIHOLE_URL and PIHOLE_APP_PASSWORD from the environment or .env.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true", help="make the changes, then update gravity")
-    mode.add_argument("--export", action="store_true", help="write lists.toml and Blocklist.txt from the Pi-hole")
+    mode.add_argument("--export", action="store_true", help="write lists.toml, Blocklist.txt and light.txt from the Pi-hole")
     parser.add_argument("--adopt", action="store_true", help="mark existing entries that are also in the repository, and manage them")
     parser.add_argument("--profile", choices=PROFILES, default="standard")
     parser.add_argument("--local", default=None, metavar="FILE", help="private overlay file (default: PIHOLE_LOCAL, else local.toml if present)")
