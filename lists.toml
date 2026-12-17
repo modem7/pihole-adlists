@@ -1,0 +1,553 @@
+# Source of truth for the lists. Blocklist.txt and light.txt are generated from this file:
+#   python3 tools/build.py
+# Entries are sorted by url. fp_risk is a judgement of how likely a list is to block something you want.
+
+[[list]]
+url = "https://adaway.org/hosts.txt"
+name = "AdAway"
+category = "ads"
+upstream = "https://adaway.org/"
+licence = "CC BY 3.0"
+profiles = ["light", "standard", "strict"]
+fp_risk = "low"
+description = "Mobile advert and analytics hosts maintained by the AdAway project."
+
+[[list]]
+url = "https://blocklistproject.github.io/Lists/fraud.txt"
+name = "Block List Project: fraud"
+category = "phishing-scam"
+upstream = "https://github.com/blocklistproject/Lists"
+licence = "MIT (list header); repository says Unlicense"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Fraud sites."
+
+[[list]]
+url = "https://blocklistproject.github.io/Lists/malware.txt"
+name = "Block List Project: malware"
+category = "malware"
+upstream = "https://github.com/blocklistproject/Lists"
+licence = "MIT (list header); repository says Unlicense"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Malware sites."
+
+[[list]]
+url = "https://blocklistproject.github.io/Lists/phishing.txt"
+name = "Block List Project: phishing"
+category = "phishing-scam"
+upstream = "https://github.com/blocklistproject/Lists"
+licence = "MIT (list header); repository says Unlicense"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Phishing sites."
+
+[[list]]
+url = "https://blocklistproject.github.io/Lists/ransomware.txt"
+name = "Block List Project: ransomware"
+category = "malware"
+upstream = "https://github.com/blocklistproject/Lists"
+licence = "MIT (list header); repository says Unlicense"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Ransomware sites."
+
+[[list]]
+url = "https://blocklistproject.github.io/Lists/scam.txt"
+name = "Block List Project: scam"
+category = "phishing-scam"
+upstream = "https://github.com/blocklistproject/Lists"
+licence = "MIT (list header); repository says Unlicense"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Scam sites."
+
+[[list]]
+url = "https://blocklistproject.github.io/Lists/tracking.txt"
+name = "Block List Project: tracking"
+category = "tracking"
+upstream = "https://github.com/blocklistproject/Lists"
+licence = "MIT (list header); repository says Unlicense"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Tracking and telemetry domains."
+
+[[list]]
+url = "https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-blocklist.txt"
+name = "NoTrack trackers"
+category = "tracking"
+upstream = "https://gitlab.com/quidsup/notrack-blocklists"
+licence = "GPL-3.0"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Tracking domains collected by the NoTrack project."
+
+[[list]]
+url = "https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-malware.txt"
+name = "NoTrack malware"
+category = "malware"
+upstream = "https://gitlab.com/quidsup/notrack-blocklists"
+licence = "GPL-3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Malware domains collected by the NoTrack project."
+
+[[list]]
+url = "https://justdomains.github.io/blocklists/lists/adguarddns-justdomains.txt"
+name = "Just Domains: AdGuard DNS"
+category = "ads"
+upstream = "https://github.com/justdomains/blocklists"
+licence = "no licence stated; source list is GPL-3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Domain-only conversion of the AdGuard DNS filter."
+
+[[list]]
+url = "https://justdomains.github.io/blocklists/lists/easylist-justdomains.txt"
+name = "Just Domains: EasyList"
+category = "ads"
+upstream = "https://github.com/justdomains/blocklists"
+licence = "no licence stated; source list is GPL-3.0 or CC BY-SA 3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Domain-only conversion of EasyList."
+
+[[list]]
+url = "https://justdomains.github.io/blocklists/lists/easyprivacy-justdomains.txt"
+name = "Just Domains: EasyPrivacy"
+category = "tracking"
+upstream = "https://github.com/justdomains/blocklists"
+licence = "no licence stated; source list is GPL-3.0 or CC BY-SA 3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Domain-only conversion of EasyPrivacy."
+
+[[list]]
+url = "https://justdomains.github.io/blocklists/lists/nocoin-justdomains.txt"
+name = "Just Domains: NoCoin"
+category = "malware"
+upstream = "https://github.com/justdomains/blocklists"
+licence = "no licence stated; source list is MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Domain-only conversion of the NoCoin cryptomining list."
+
+[[list]]
+url = "https://phishing.army/download/phishing_army_blocklist_extended.txt"
+name = "Phishing Army (extended)"
+category = "phishing-scam"
+upstream = "https://phishing.army/"
+licence = "see upstream"
+profiles = ["light", "standard", "strict"]
+fp_risk = "low"
+description = "Phishing domains aggregated from public feeds."
+
+[[list]]
+url = "https://raw.githubusercontent.com/FadeMind/hosts.extras/master/add.Spam/hosts"
+name = "FadeMind: spam"
+category = "phishing-scam"
+upstream = "https://github.com/FadeMind/hosts.extras"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Spam domains."
+
+[[list]]
+url = "https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt"
+name = "KADhosts"
+category = "phishing-scam"
+upstream = "https://github.com/PolishFiltersTeam/KADhosts"
+licence = "CC BY-SA 4.0"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Scam, fraud and unwanted sites, with a Polish focus."
+
+[[list]]
+url = "https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Malware"
+name = "ShadowWhisperer: malware"
+category = "malware"
+upstream = "https://github.com/ShadowWhisperer/BlockLists"
+licence = "Unlicense"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Malware domains."
+
+[[list]]
+url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/data/KADhosts/hosts"
+name = "StevenBlack: KADhosts copy"
+category = "phishing-scam"
+upstream = "https://github.com/StevenBlack/hosts"
+licence = "CC BY-SA 4.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Copy of KADhosts."
+
+[[list]]
+url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/data/UncheckyAds/hosts"
+name = "StevenBlack: UncheckyAds"
+category = "ads"
+upstream = "https://github.com/StevenBlack/hosts"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Adverts shown by software installers."
+
+[[list]]
+url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/data/add.2o7Net/hosts"
+name = "StevenBlack: 2o7.net trackers"
+category = "tracking"
+upstream = "https://github.com/StevenBlack/hosts"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "2o7.net analytics hosts."
+
+[[list]]
+url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/data/add.Risk/hosts"
+name = "StevenBlack: risky hosts"
+category = "phishing-scam"
+upstream = "https://github.com/StevenBlack/hosts"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Sites considered risky."
+
+[[list]]
+url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/data/add.Spam/hosts"
+name = "StevenBlack: spam"
+category = "phishing-scam"
+upstream = "https://github.com/StevenBlack/hosts"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Spam domains."
+
+[[list]]
+url = "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"
+name = "StevenBlack unified hosts"
+category = "ads"
+upstream = "https://github.com/StevenBlack/hosts"
+licence = "MIT"
+profiles = ["light", "standard", "strict"]
+fp_risk = "low"
+description = "Adware and malware hosts merged from several reputable sources."
+
+[[list]]
+url = "https://raw.githubusercontent.com/anudeepND/blacklist/master/adservers.txt"
+name = "anudeepND adservers"
+category = "ads"
+upstream = "https://github.com/anudeepND/blacklist"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Advert and tracking servers."
+
+[[list]]
+url = "https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt"
+name = "WindowsSpyBlocker: spy"
+category = "tracking"
+upstream = "https://github.com/crazy-max/WindowsSpyBlocker"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Windows telemetry endpoints."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/adaway.org/list.txt"
+name = "AdAway (hmirror)"
+category = "ads"
+upstream = "https://adaway.org/"
+licence = "CC BY 3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "AdAway hosts. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/adblock-nocoin-list/list.txt"
+name = "NoCoin (hmirror)"
+category = "malware"
+upstream = "https://github.com/hoshsadiq/adblock-nocoin-list"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Cryptomining domains. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/adguard-simplified/list.txt"
+name = "AdGuard DNS filter (hmirror)"
+category = "ads"
+upstream = "https://github.com/AdguardTeam/AdGuardSDNSFilter"
+licence = "GPL-3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "AdGuard's DNS filter. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/anudeepnd-adservers/list.txt"
+name = "anudeepND adservers (hmirror)"
+category = "ads"
+upstream = "https://github.com/anudeepND/blacklist"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Advert and tracking servers. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/easylist/list.txt"
+name = "EasyList (hmirror)"
+category = "ads"
+upstream = "https://easylist.to/"
+licence = "GPL-3.0 or CC BY-SA 3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Domains from EasyList. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/easyprivacy/list.txt"
+name = "EasyPrivacy (hmirror)"
+category = "tracking"
+upstream = "https://easylist.to/"
+licence = "GPL-3.0 or CC BY-SA 3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Domains from EasyPrivacy. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/eth-phishing-detect/list.txt"
+name = "eth-phishing-detect (hmirror)"
+category = "phishing-scam"
+upstream = "https://github.com/MetaMask/eth-phishing-detect"
+licence = "DBAD Public Licence"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Cryptocurrency phishing domains. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/fademind-add.spam/list.txt"
+name = "FadeMind spam (hmirror)"
+category = "phishing-scam"
+upstream = "https://github.com/FadeMind/hosts.extras"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Spam domains. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/kadhosts/list.txt"
+name = "KADhosts (hmirror)"
+category = "phishing-scam"
+upstream = "https://github.com/PolishFiltersTeam/KADhosts"
+licence = "CC BY-SA 4.0"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Scam and fraud sites. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/matomo.org-spammers/list.txt"
+name = "Matomo referrer spam (hmirror)"
+category = "phishing-scam"
+upstream = "https://github.com/matomo-org/referrer-spam-list"
+licence = "Public domain"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Referrer spam domains. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/mitchellkrogza-badd-boyz-hosts/list.txt"
+name = "Badd Boyz Hosts (hmirror)"
+category = "phishing-scam"
+upstream = "https://github.com/mitchellkrogza/Badd-Boyz-Hosts"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Bad referrers, bots and spam sites. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/pgl.yoyo.org/list.txt"
+name = "Peter Lowe's list (hmirror)"
+category = "ads"
+upstream = "https://pgl.yoyo.org/adservers/"
+licence = "McRae GPL (non-commercial)"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Advert and tracking servers. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/someonewhocares.org/list.txt"
+name = "Dan Pollock's hosts (hmirror)"
+category = "ads"
+upstream = "https://someonewhocares.org/hosts/"
+licence = "free for non-commercial use"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Adverts, trackers and unwanted sites. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/spam404.com/list.txt"
+name = "Spam404 (hmirror)"
+category = "phishing-scam"
+upstream = "https://github.com/Spam404/lists"
+licence = "see upstream"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Scam and spam websites. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/stevenblack/list.txt"
+name = "StevenBlack extras (hmirror)"
+category = "ads"
+upstream = "https://github.com/StevenBlack/hosts"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Steven Black's own hosts. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/hectorm/hmirror/master/data/winhelp2002.mvps.org/list.txt"
+name = "MVPS hosts (hmirror)"
+category = "ads"
+upstream = "https://winhelp2002.mvps.org/"
+licence = "CC BY-NC-SA"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "MVPS hosts file. Mirrored by hectorm/hmirror."
+
+[[list]]
+url = "https://raw.githubusercontent.com/kboghdady/youTube_ads_4_pi-hole/master/youtubelist.txt"
+name = "YouTube adverts"
+category = "ads"
+upstream = "https://github.com/kboghdady/youTube_ads_4_pi-hole"
+licence = "no licence stated"
+profiles = ["standard", "strict"]
+fp_risk = "high"
+description = "Generated video advert hosts. Blocking these can stop videos playing."
+
+[[list]]
+url = "https://s3.amazonaws.com/lists.disconnect.me/simple_ad.txt"
+name = "Disconnect: ads"
+category = "ads"
+upstream = "https://disconnect.me/"
+licence = "GPL-3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Advert domains."
+
+[[list]]
+url = "https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt"
+name = "Disconnect: malvertising"
+category = "malware"
+upstream = "https://disconnect.me/"
+licence = "GPL-3.0"
+profiles = ["light", "standard", "strict"]
+fp_risk = "low"
+description = "Malicious advert domains."
+
+[[list]]
+url = "https://s3.amazonaws.com/lists.disconnect.me/simple_tracking.txt"
+name = "Disconnect: tracking"
+category = "tracking"
+upstream = "https://disconnect.me/"
+licence = "GPL-3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Tracking domains."
+
+[[list]]
+url = "https://v.firebog.net/hosts/AdguardDNS.txt"
+name = "Firebog: AdGuard DNS"
+category = "ads"
+upstream = "https://github.com/AdguardTeam/AdGuardSDNSFilter"
+licence = "GPL-3.0"
+profiles = ["light", "standard", "strict"]
+fp_risk = "low"
+description = "AdGuard's DNS filter, converted by Firebog."
+
+[[list]]
+url = "https://v.firebog.net/hosts/Admiral.txt"
+name = "Firebog: Admiral"
+category = "ads"
+upstream = "https://github.com/LanikSJ/ubo-filters"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Admiral anti-adblock domains. Some sites may show a warning."
+
+[[list]]
+url = "https://v.firebog.net/hosts/Easylist.txt"
+name = "Firebog: EasyList"
+category = "ads"
+upstream = "https://easylist.to/"
+licence = "GPL-3.0 or CC BY-SA 3.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Domains from EasyList, converted by Firebog."
+
+[[list]]
+url = "https://v.firebog.net/hosts/Easyprivacy.txt"
+name = "Firebog: EasyPrivacy"
+category = "tracking"
+upstream = "https://easylist.to/"
+licence = "GPL-3.0 or CC BY-SA 3.0"
+profiles = ["light", "standard", "strict"]
+fp_risk = "low"
+description = "Domains from EasyPrivacy, converted by Firebog."
+
+[[list]]
+url = "https://v.firebog.net/hosts/Prigent-Ads.txt"
+name = "Prigent: ads"
+category = "ads"
+upstream = "https://dsi.ut-capitole.fr/blacklists/"
+licence = "see upstream"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Advertising domains from the Toulouse Capitole blacklists."
+
+[[list]]
+url = "https://v.firebog.net/hosts/Prigent-Malware.txt"
+name = "Prigent: malware"
+category = "malware"
+upstream = "https://dsi.ut-capitole.fr/blacklists/"
+licence = "see upstream"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Malware domains from the Toulouse Capitole blacklists."
+
+[[list]]
+url = "https://v.firebog.net/hosts/RPiList-Malware.txt"
+name = "RPiList: malware"
+category = "malware"
+upstream = "https://github.com/RPiList/specials"
+licence = "CC BY-NC 4.0"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Malware domains."
+
+[[list]]
+url = "https://v.firebog.net/hosts/RPiList-Phishing.txt"
+name = "RPiList: phishing"
+category = "phishing-scam"
+upstream = "https://github.com/RPiList/specials"
+licence = "CC BY-NC 4.0"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Phishing domains."
+
+[[list]]
+url = "https://v.firebog.net/hosts/static/w3kbl.txt"
+name = "WaLLy3K blacklist"
+category = "tracking"
+upstream = "https://firebog.net/about"
+licence = "CC BY 4.0"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Hand-verified advert, tracking and malicious domains."
+
+[[list]]
+url = "https://www.stopforumspam.com/downloads/toxic_domains_whole.txt"
+name = "StopForumSpam: toxic domains"
+category = "phishing-scam"
+upstream = "https://www.stopforumspam.com/"
+licence = "CC BY-NC-ND 3.0"
+profiles = ["standard", "strict"]
+fp_risk = "medium"
+description = "Domains used by spammers."

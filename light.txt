@@ -1,0 +1,6 @@
+https://adaway.org/hosts.txt
+https://phishing.army/download/phishing_army_blocklist_extended.txt
+https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt
+https://v.firebog.net/hosts/AdguardDNS.txt
+https://v.firebog.net/hosts/Easyprivacy.txt

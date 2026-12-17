@@ -1,0 +1,4 @@
+# Private additions that sync.py applies but never writes to the repository.
+block = []
+allow = []
+regex_deny = []
