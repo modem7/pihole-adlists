@@ -1,28 +1,72 @@
-# Pi-Hole blocklists
+# Pi-hole blocklists
 
-![GitHub last commit](https://img.shields.io/github/last-commit/modem7/pihole-adlists)
-![Link Check](https://github.com/modem7/pihole-adlists/actions/workflows/linkcheck.yml/badge.svg)
-[![GitHub last commit](https://img.shields.io/github/last-commit/modem7/pihole-adlists)](https://github.com/modem7/pihole-adlists)
+[![LinkCheck](https://github.com/modem7/pihole-adlists/actions/workflows/linkcheck.yml/badge.svg)](https://github.com/modem7/pihole-adlists/actions/workflows/linkcheck.yml)
+[![Last commit](https://img.shields.io/github/last-commit/modem7/pihole-adlists)](https://github.com/modem7/pihole-adlists/commits/master)
+[![Licence](https://img.shields.io/github/license/modem7/pihole-adlists)](LICENSE)
+[![Issues](https://img.shields.io/github/issues/modem7/pihole-adlists)](https://github.com/modem7/pihole-adlists/issues)
+[![Stars](https://img.shields.io/github/stars/modem7/pihole-adlists?style=flat)](https://github.com/modem7/pihole-adlists/stargazers)
 
-This is a list with URLs for [PiHole](https://github.com/pi-hole/pi-hole) in order to block malware, phishing and spam domains. I also included the ad and tracking blocklists.
+The adlist URLs I use with [Pi-hole](https://github.com/pi-hole/pi-hole) to block malware, phishing, spam, advertising and tracking domains.
 
-## To use this
-Open the [blocklist](https://raw.githubusercontent.com/modem7/pihole-adlists/master/Blocklist.txt) and copy the entire thing. 
+- [What is included](#what-is-included)
+- [Usage](#usage)
+- [Things to be aware of](#things-to-be-aware-of)
+- [Contributing](#contributing)
+- [Licence](#licence)
 
-Once you've copied, go to Pihole > Adlists.
+## What is included
 
-Copy and paste all the URLs at once into the "address" box, click "add", then update Gravity. 
+[`Blocklist.txt`](Blocklist.txt) holds one adlist URL per line. The lists are maintained by other people, including:
 
-![image](https://github.com/modem7/pihole-adlists/assets/4349962/438ff833-ae5f-4504-a836-a88a1b87232b)
+| Source | Project |
+|---|---|
+| AdAway | [adaway.org](https://adaway.org/) |
+| The Block List Project | [blocklistproject/Lists](https://github.com/blocklistproject/Lists) |
+| Disconnect | [disconnect.me](https://disconnect.me/) |
+| The Firebog | [firebog.net](https://firebog.net/) |
+| hmirror | [hectorm/hmirror](https://github.com/hectorm/hmirror) |
+| Just Domains | [justdomains/blocklists](https://github.com/justdomains/blocklists) |
+| NoTrack | [quidsup/notrack-blocklists](https://gitlab.com/quidsup/notrack-blocklists) |
+| Phishing Army | [phishing.army](https://phishing.army/) |
+| StevenBlack hosts | [StevenBlack/hosts](https://github.com/StevenBlack/hosts) |
 
-Once Gravity is updated, that's all you need to do. 
+See [`Blocklist.txt`](Blocklist.txt) for the full set. Each list has its own licence and terms.
 
-![image](https://github.com/modem7/pihole-adlists/assets/4349962/c9a7ce05-359f-4764-a5f1-8abdf1e40106)
+## Usage
 
-## Things to be aware of:
+1. Open the [raw blocklist](https://raw.githubusercontent.com/modem7/pihole-adlists/master/Blocklist.txt) and copy all of it.
+2. In the Pi-hole web interface, open **Lists** (called **Adlists** in Pi-hole v5).
+3. Paste the URLs into the **Address** box and add them as blocklists.
+4. Update Gravity from **Tools > Update Gravity**, or run:
 
-Please note, that the URL's included in this list are merely links to adlists, not specific blocking domains, as such, each URL included in here will be updated via Pihole. 
+   ```bash
+   pihole -g
+   ```
 
-This repo will update each time I update my lists, but other than that, there is no automated way of keeping up to date with this repo. 
+<details>
+<summary>Screenshots (Pi-hole v5)</summary>
 
-There is a github action to make sure each link listed in blocklist.txt is live, and if at some point in the future they stop working, I will remove the link to reflect this. 
+Adding the lists:
+
+![Adding adlists in the Pi-hole web interface](https://github.com/modem7/pihole-adlists/assets/4349962/438ff833-ae5f-4504-a836-a88a1b87232b)
+
+Updating Gravity:
+
+![Updating Gravity in the Pi-hole web interface](https://github.com/modem7/pihole-adlists/assets/4349962/c9a7ce05-359f-4764-a5f1-8abdf1e40106)
+
+</details>
+
+## Things to be aware of
+
+- These are links to adlists, not lists of domains. Pi-hole fetches each list's latest content when it updates Gravity.
+- The set of URLs here changes only when I update my own lists. There is no other automation to keep your Pi-hole in step with this repository.
+- Blocking lists can produce false positives. If something stops working, check the Pi-hole query log and allow the domain.
+- The [LinkCheck workflow](.github/workflows/linkcheck.yml) checks that the URLs respond when `Blocklist.txt` changes. It does not check how recently a list was updated. Dead links are removed when found.
+
+## Contributing
+
+Found a dead list, a false positive or a list worth adding? [Open an issue](https://github.com/modem7/pihole-adlists/issues/new/choose), or see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Licence
+
+This repository is under the [MIT Licence](LICENSE). That covers the repository itself, not the third-party lists it links to.
