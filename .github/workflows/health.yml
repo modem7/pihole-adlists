@@ -1,0 +1,43 @@
+name: List health
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: list-health
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Check every list
+        id: check
+        run: python3 tools/health.py --report "$RUNNER_TEMP/report.md"
+      # One issue, kept up to date. It is closed when the report is empty.
+      - name: Open, update or close the issue
+        if: ${{ !cancelled() && (steps.check.outcome == 'success' || steps.check.outcome == 'failure') }}
+        run: |
+          report="$RUNNER_TEMP/report.md"
+          test -f "$report"
+          gh label create list-health --repo "$GITHUB_REPOSITORY" --color B60205 \
+            --description 'Automated list health report' --force
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --label list-health --state open \
+            --json number --jq '.[0].number // empty')
+          if [ ! -s "$report" ]; then
+            if [ -n "$issue" ]; then
+              gh issue close "$issue" --repo "$GITHUB_REPOSITORY" --comment 'All lists are healthy again.'
+            fi
+          elif [ -n "$issue" ]; then
+            gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$report"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title 'List health report' \
+              --label list-health --body-file "$report"
+          fi
