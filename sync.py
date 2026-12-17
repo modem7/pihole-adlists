@@ -212,7 +212,10 @@ def needs_gravity(changes, lists):
 
 # --- export -------------------------------------------------------------------
 
-PRIVATE_SUFFIXES = (".local", ".lan", ".home", ".internal", ".home.arpa", ".localdomain", ".test")
+PRIVATE_SUFFIXES = (".local", ".lan", ".home", ".internal", ".home.arpa", ".localdomain", ".test",
+                    ".corp", ".intranet", ".private", ".localnet", ".fritz.box", ".ts.net")
+# Long hex runs and UUIDs in a path are usually access keys.
+KEY_LIKE = re.compile(r"[0-9a-fA-F]{32,}|[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}")
 
 
 def private_reason(url):
@@ -223,9 +226,9 @@ def private_reason(url):
         return "not a web address"
     if parts.username or parts.password:
         return "contains credentials"
-    if parts.query:
-        return "has a query string, which may hold a key"
-    if re.search(r"[0-9a-fA-F]{32,}", parts.path):
+    if parts.query or parts.fragment:
+        return "has a query string or fragment, which may hold a key"
+    if KEY_LIKE.search(parts.path):
         return "path looks like it holds a key"
     try:
         address = ipaddress.ip_address(host)
@@ -458,7 +461,7 @@ def parse_args(argv):
     mode.add_argument("--export", action="store_true", help="write lists.toml and Blocklist.txt from the Pi-hole")
     parser.add_argument("--adopt", action="store_true", help="mark existing entries that are also in the repository")
     parser.add_argument("--profile", choices=PROFILES, default="standard")
-    parser.add_argument("--local", default=None, metavar="FILE", help="private overlay file (or PIHOLE_LOCAL)")
+    parser.add_argument("--local", default=None, metavar="FILE", help="private overlay file (default: PIHOLE_LOCAL, else local.toml if present)")
     parser.add_argument("--insecure", action="store_true", help="accept a self-signed certificate")
     parser.add_argument("--gravity", action="store_true", help="with --apply, update gravity even if nothing changed")
     parser.add_argument("--env-file", default=ROOT / ".env", help=argparse.SUPPRESS)
@@ -473,7 +476,8 @@ def main(argv=None):
     try:
         env = {**read_env_file(args.env_file), **os.environ}
         hosts = targets(env)
-        local = load_local(args.local or env.get("PIHOLE_LOCAL"))
+        default = ROOT / "local.toml"
+        local = load_local(args.local or env.get("PIHOLE_LOCAL") or (default if default.is_file() else None))
         if args.export:
             if len(hosts) != 1:
                 raise SyncError("--export needs exactly one PIHOLE_URL")

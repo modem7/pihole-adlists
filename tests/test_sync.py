@@ -146,7 +146,9 @@ class ExportTests(unittest.TestCase):
     def test_private_addresses_are_recognised(self):
         for url in ["file:///etc/x", "http://192.168.1.2/x", "http://10.0.0.1/x", "http://[::1]/x",
                     "http://nas/x", "http://nas.lan/x", "http://pi.hole.local./x", "https://u:p@example.com/x",
-                    "https://example.com/x?key=1", "https://example.com/" + "a1" * 20 + "/x"]:
+                    "https://example.com/x?key=1", "https://example.com/" + "a1" * 20 + "/x",
+                    "https://example.com/1b4e28ba-2fa1-11d2-883f-0016d3cca427/x", "https://example.com/x#k",
+                    "http://box.fritz.box/x", "http://nas.tail1234.ts.net/x"]:
             self.assertIsNotNone(sync.private_reason(url), url)
         self.assertIsNone(sync.private_reason(A))
 
