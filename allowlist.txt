@@ -1,0 +1,2 @@
+# Exact domains to allow, one per line, such as known false positives.
+# Text after # is ignored. Synced by sync.py.

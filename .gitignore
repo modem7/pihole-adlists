@@ -147,3 +147,8 @@ Cargo.lock
 *.tar.xz
 *.rar
 *.7z
+
+# ========================
+# Private sync.py overlay
+# ========================
+local.toml
