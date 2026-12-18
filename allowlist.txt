@@ -1,2 +1,19 @@
 # Exact domains to allow, one per line, such as known false positives.
 # Text after # is ignored. Synced by sync.py.
+bitmovin.com # video player
+brightcove.net # video player
+cdn.cookielaw.org # OneTrust cookie consent banners
+cdn.optimizely.com # page testing script; some sites render blank without it
+cdn.vidible.tv # video player
+cdn3.optimizely.com # page testing script; some sites render blank without it
+firebaseinstallations.googleapis.com # needed by apps and sites that use Firebase
+geo-prod.do.dsp.mp.microsoft.com # Windows Update delivery optimisation
+s.shopify.com # Shopify storefront script
+s.youtube.com # YouTube watch history
+s2.youtube.com # YouTube watch history
+v.shopify.com # Shopify storefront script
+vendorlist.consensu.org # consent banner vendor list
+video-stats.l.google.com # YouTube watch history
+widget-cdn.rpxnow.com # social login widget
+www.googleadservices.com # Google Shopping and ad links redirect through it
+www.googletagmanager.com # tag loader; many sites do not finish loading without it
