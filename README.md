@@ -136,9 +136,9 @@ A scheduled run applies whatever the repository holds that week, including remov
 | Category | What it blocks | Why | Sources include |
 |---|---|---|---|
 | `ads` | Advert servers | Less clutter and bandwidth | StevenBlack, AdAway, AdGuard, EasyList, Peter Lowe |
-| `tracking` | Analytics and telemetry | Privacy | EasyPrivacy, NoTrack, WindowsSpyBlocker, Block List Project |
+| `tracking` | Analytics and telemetry | Privacy | EasyPrivacy, NoTrack, HaGeZi |
 | `malware` | Malware, ransomware and cryptomining hosts | Protects devices that cannot protect themselves | RPiList, Prigent, ShadowWhisperer, NoTrack |
-| `phishing-scam` | Phishing, fraud, scam and spam sites | Stops people reaching them | Phishing Army, KADhosts, Block List Project, StopForumSpam |
+| `phishing-scam` | Phishing, fraud, scam and spam sites | Stops people reaching them | Phishing Army, KADhosts, Phishing.Database, StopForumSpam |
 
 [`lists.toml`](lists.toml) describes every list: what it is, its upstream project, its licence, its profiles and how likely it is to cause false positives. The lists are maintained by other people and each has its own licence and terms. Some are for non-commercial use only; check before using them at work.
 
@@ -167,51 +167,44 @@ How many domains each list holds, and how many it alone provides.
 <summary>Show the table</summary>
 
 <!-- stats:start -->
-Measured 2026-12-18: 41 lists, 4,245,660 distinct domains in the standard profile. *Only here* counts domains that no other list in the profile has.
+Measured 2026-12-18: 34 lists, 4,294,992 distinct domains in the standard profile. *Only here* counts domains that no other list in the profile has.
 
 | List | Category | Domains | Only here | False positive risk |
 |---|---|---:|---:|---|
-| [AdAway](https://adaway.org/hosts.txt) | ads | 6,538 | 14 | low |
-| [AdGuard DNS filter (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/adguard-simplified/list.txt) | ads | 206,083 | 23,147 | low |
-| [anudeepND adservers](https://raw.githubusercontent.com/anudeepND/blacklist/master/adservers.txt) | ads | 42,358 | 36,813 | low |
+| [AdAway](https://adaway.org/hosts.txt) | ads | 6,538 | 15 | low |
+| [AdGuard DNS filter (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/adguard-simplified/list.txt) | ads | 206,083 | 16,697 | low |
+| [anudeepND adservers](https://raw.githubusercontent.com/anudeepND/blacklist/master/adservers.txt) | ads | 42,358 | 36,603 | low |
 | [Dan Pollock's hosts (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/someonewhocares.org/list.txt) | ads | 13,118 | 23 | medium |
 | [EasyList (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/easylist/list.txt) | ads | 48,637 | 11 | low |
-| [Firebog: AdGuard DNS](https://v.firebog.net/hosts/AdguardDNS.txt) | ads | 190,478 | 3,614 | low |
-| [Firebog: Admiral](https://v.firebog.net/hosts/Admiral.txt) | ads | 1,653 | 32 | medium |
+| [Firebog: AdGuard DNS](https://v.firebog.net/hosts/AdguardDNS.txt) | ads | 190,478 | 4,893 | low |
+| [Firebog: Admiral](https://v.firebog.net/hosts/Admiral.txt) | ads | 1,653 | 14 | medium |
 | [Firebog: EasyList](https://v.firebog.net/hosts/Easylist.txt) | ads | 51,631 | 2 | low |
-| [Just Domains: AdGuard DNS](https://justdomains.github.io/blocklists/lists/adguarddns-justdomains.txt) | ads | 48,993 | 12,847 | low |
-| [Just Domains: EasyList](https://justdomains.github.io/blocklists/lists/easylist-justdomains.txt) | ads | 22,045 | 100 | low |
-| [MVPS hosts (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/winhelp2002.mvps.org/list.txt) | ads | 8,730 | 7 | low |
-| [Peter Lowe's list (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/pgl.yoyo.org/list.txt) | ads | 3,584 | 17 | low |
-| [Prigent: ads](https://v.firebog.net/hosts/Prigent-Ads.txt) | ads | 4,269 | 1,079 | medium |
+| [HaGeZi: Pro](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt) | ads | 236,646 | 89,888 | low |
+| [Peter Lowe's list (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/pgl.yoyo.org/list.txt) | ads | 3,584 | 5 | low |
+| [Prigent: ads](https://v.firebog.net/hosts/Prigent-Ads.txt) | ads | 4,269 | 959 | medium |
 | [StevenBlack extras (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/stevenblack/list.txt) | ads | 3,127 | 175 | low |
-| [StevenBlack unified hosts](https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts) | ads | 90,754 | 3,447 | low |
-| [YouTube adverts](https://raw.githubusercontent.com/kboghdady/youTube_ads_4_pi-hole/master/youtubelist.txt) | ads | 16,258 | 16,246 | high |
-| [Block List Project: tracking](https://blocklistproject.github.io/Lists/tracking.txt) | tracking | 143,876 | 81,766 | medium |
-| [EasyPrivacy (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/easyprivacy/list.txt) | tracking | 43,607 | 37 | low |
-| [Firebog: EasyPrivacy](https://v.firebog.net/hosts/Easyprivacy.txt) | tracking | 43,263 | 114 | low |
-| [Just Domains: EasyPrivacy](https://justdomains.github.io/blocklists/lists/easyprivacy-justdomains.txt) | tracking | 19,116 | 1,830 | low |
-| [NoTrack trackers](https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-blocklist.txt) | tracking | 15,209 | 1,368 | medium |
-| [WaLLy3K blacklist](https://v.firebog.net/hosts/static/w3kbl.txt) | tracking | 351 | 202 | low |
-| [WindowsSpyBlocker: spy](https://raw.githubusercontent.com/crazy-max/WindowsSpyBlocker/master/data/hosts/spy.txt) | tracking | 347 | 253 | medium |
-| [Block List Project: malware](https://blocklistproject.github.io/Lists/malware.txt) | malware | 2,655,820 | 2,358,369 | medium |
+| [StevenBlack unified hosts](https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts) | ads | 90,754 | 7,367 | low |
+| [YouTube adverts](https://raw.githubusercontent.com/kboghdady/youTube_ads_4_pi-hole/master/youtubelist.txt) | ads | 16,258 | 16,247 | high |
+| [EasyPrivacy (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/easyprivacy/list.txt) | tracking | 43,607 | 7 | low |
+| [Firebog: EasyPrivacy](https://v.firebog.net/hosts/Easyprivacy.txt) | tracking | 43,263 | 238 | low |
+| [HaGeZi: Windows and Office telemetry](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/native.winoffice-onlydomains.txt) | tracking | 400 | 41 | medium |
+| [NoTrack trackers](https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-blocklist.txt) | tracking | 15,209 | 11,900 | medium |
+| [WaLLy3K blacklist](https://v.firebog.net/hosts/static/w3kbl.txt) | tracking | 351 | 183 | low |
+| [Block List Project: malware](https://blocklistproject.github.io/Lists/malware.txt) | malware | 2,655,820 | 2,292,706 | medium |
 | [Block List Project: ransomware](https://blocklistproject.github.io/Lists/ransomware.txt) | malware | 1,904 | 3 | low |
-| [Disconnect: malvertising](https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt) | malware | 2,734 | 403 | low |
-| [Just Domains: NoCoin](https://justdomains.github.io/blocklists/lists/nocoin-justdomains.txt) | malware | 720 | 266 | low |
-| [NoTrack malware](https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-malware.txt) | malware | 125 | 18 | low |
-| [Prigent: malware](https://v.firebog.net/hosts/Prigent-Malware.txt) | malware | 239,641 | 1,362 | medium |
-| [RPiList: malware](https://v.firebog.net/hosts/RPiList-Malware.txt) | malware | 761,609 | 403,237 | medium |
-| [ShadowWhisperer: malware](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Malware) | malware | 27,236 | 4,304 | medium |
-| [Block List Project: fraud](https://blocklistproject.github.io/Lists/fraud.txt) | phishing-scam | 285,200 | 235,468 | medium |
-| [Block List Project: phishing](https://blocklistproject.github.io/Lists/phishing.txt) | phishing-scam | 190,215 | 180,187 | medium |
-| [Block List Project: scam](https://blocklistproject.github.io/Lists/scam.txt) | phishing-scam | 8,527 | 1,798 | medium |
-| [eth-phishing-detect (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/eth-phishing-detect/list.txt) | phishing-scam | 1,071 | 879 | low |
-| [KADhosts](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | phishing-scam | 60,955 | 3,919 | medium |
-| [Matomo referrer spam (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/matomo.org-spammers/list.txt) | phishing-scam | 2,355 | 991 | low |
-| [Phishing Army (extended)](https://phishing.army/download/phishing_army_blocklist_extended.txt) | phishing-scam | 150,973 | 17,648 | low |
-| [RPiList: phishing](https://v.firebog.net/hosts/RPiList-Phishing.txt) | phishing-scam | 153,858 | 3,197 | medium |
+| [Disconnect: malvertising](https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt) | malware | 2,734 | 246 | low |
+| [HaGeZi: Threat Intelligence Feeds (medium)](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/tif.medium-onlydomains.txt) | malware | 277,096 | 148,427 | medium |
+| [NoTrack malware](https://gitlab.com/quidsup/notrack-blocklists/raw/master/notrack-malware.txt) | malware | 125 | 16 | low |
+| [Prigent: malware](https://v.firebog.net/hosts/Prigent-Malware.txt) | malware | 239,641 | 1,338 | medium |
+| [RPiList: malware](https://v.firebog.net/hosts/RPiList-Malware.txt) | malware | 761,609 | 397,522 | medium |
+| [ShadowWhisperer: malware](https://raw.githubusercontent.com/ShadowWhisperer/BlockLists/master/Lists/Malware) | malware | 27,236 | 3,790 | medium |
+| [KADhosts](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | phishing-scam | 60,955 | 3,948 | medium |
+| [Matomo referrer spam (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/matomo.org-spammers/list.txt) | phishing-scam | 2,355 | 875 | low |
+| [Phishing Army (extended)](https://phishing.army/download/phishing_army_blocklist_extended.txt) | phishing-scam | 150,973 | 12,327 | low |
+| [Phishing.Database: active domains](https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt) | phishing-scam | 387,665 | 334,437 | low |
+| [RPiList: phishing](https://v.firebog.net/hosts/RPiList-Phishing.txt) | phishing-scam | 153,858 | 3,190 | medium |
 | [StevenBlack: KADhosts copy](https://raw.githubusercontent.com/StevenBlack/hosts/master/data/KADhosts/hosts) | phishing-scam | 60,271 | 759 | low |
-| [StopForumSpam: toxic domains](https://www.stopforumspam.com/downloads/toxic_domains_whole.txt) | phishing-scam | 87,618 | 50,965 | medium |
+| [StopForumSpam: toxic domains](https://www.stopforumspam.com/downloads/toxic_domains_whole.txt) | phishing-scam | 87,618 | 50,651 | medium |
 <!-- stats:end -->
 
 Regenerate with `python3 tools/health.py --update-readme`.
