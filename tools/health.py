@@ -110,6 +110,15 @@ def archived(upstream):
         return False
 
 
+def reviewed_recently(entry, now):
+    """A person has looked at this list's staleness warnings within the last year."""
+    try:
+        reviewed = datetime.date.fromisoformat(entry.get("reviewed", ""))
+    except ValueError:
+        return False
+    return (now.date() - reviewed).days <= STALE_DAYS
+
+
 def check(entry, now):
     """Returns (problems, warnings, domains)."""
     url = entry["url"]
@@ -123,6 +132,8 @@ def check(entry, now):
     domains = parse_domains(body.decode("utf-8", "replace"))
     if not domains:
         return ["empty: no domains found"], [], domains
+    if reviewed_recently(entry, now):
+        return [], [], domains
     warnings = []
     updated = last_update(url, headers)
     if updated is None:

@@ -48,6 +48,16 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(self.run_check(body=b"<html></html>")[0], ["empty: no domains found"])
         self.assertIn("unreachable", self.run_check(error=OSError("boom"))[0][0])
 
+    def test_a_recent_review_silences_warnings_but_not_failures(self):
+        stale = "Mon, 01 Jan 2024 00:00:00 GMT"
+        entry = {**ENTRY, "reviewed": "2026-12-01", "review_note": "ok"}
+        with mock.patch.object(health, "fetch", return_value=(b"0.0.0.0 ads.example.com\n", {"Last-Modified": stale})):
+            self.assertEqual(health.check(entry, NOW)[:2], ([], []))
+            old = {**entry, "reviewed": "2025-01-01"}
+            self.assertEqual(health.check(old, NOW)[1], ["no update since 2024-01-01"])
+        with mock.patch.object(health, "fetch", return_value=(b"", {})):
+            self.assertEqual(health.check(entry, NOW)[0], ["empty: no domains found"])
+
     def test_stats_table_is_replaced_between_markers(self):
         text = f"a\n{health.STATS_START}\nold\n{health.STATS_END}\nb\n"
         self.assertEqual(health.replace_between_markers(text, "new\n"),
@@ -63,6 +73,12 @@ class LintTests(unittest.TestCase):
         errors = "\n".join(lint.lint_entries([ENTRY, ENTRY, bad]))
         for part in ("duplicate", "not sorted", "invalid URL", "unknown category", "must nest"):
             self.assertIn(part, errors)
+
+    def test_a_review_needs_a_date_and_a_note(self):
+        self.assertEqual(lint.lint_entries([{**ENTRY, "reviewed": "2026-12-18", "review_note": "why"}]), [])
+        errors = "\n".join(lint.lint_entries([{**ENTRY, "reviewed": "soon"}]))
+        self.assertIn("reviewed must be a date", errors)
+        self.assertIn("review_note must say why", errors)
 
 
 if __name__ == "__main__":
