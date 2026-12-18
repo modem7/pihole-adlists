@@ -20,5 +20,6 @@
 ## Blocklist entries
 
 - Edit `lists.toml`, keeping entries sorted by `url`, then run `python3 tools/build.py`. Do not edit `Blocklist.txt` or `light.txt` by hand.
+- A list the weekly health check warns about (archived upstream, no update in a year) can stay if someone has looked at it: add `reviewed = "YYYY-MM-DD"` and a `review_note` saying why. The warning returns after a year. Unreachable or empty lists always fail.
 - Keep `allowlist.txt` and `regex-deny.txt` sorted, one entry per line.
 - Check your change with `python3 tools/lint.py` and `python3 -m unittest discover -s tests`.

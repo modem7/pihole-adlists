@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check lists.toml, allowlist.txt and regex-deny.txt: valid, unique and sorted."""
 
+import datetime
 import pathlib
 import re
 import sys
@@ -28,6 +29,13 @@ def lint_entries(entries):
         if missing:
             errors.append(f"{url}: missing {', '.join(missing)}")
             continue
+        if "reviewed" in entry or "review_note" in entry:
+            try:
+                datetime.date.fromisoformat(entry.get("reviewed", ""))
+            except ValueError:
+                errors.append(f"{url}: reviewed must be a date such as 2026-12-18")
+            if not entry.get("review_note"):
+                errors.append(f"{url}: review_note must say why the warning is accepted")
         reason = sync.private_reason(url)
         if reason or re.search(r"\s", url):
             errors.append(f"{url}: invalid URL ({reason or 'contains spaces'})")
