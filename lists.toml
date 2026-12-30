@@ -57,6 +57,16 @@ fp_risk = "low"
 description = "Malware domains collected by the NoTrack project."
 
 [[list]]
+url = "https://phish.co.za/latest/phishing-domains-ACTIVE.txt"
+name = "Phishing.Database: active domains"
+category = "phishing-scam"
+upstream = "https://github.com/Phishing-Database/Phishing.Database"
+licence = "MIT"
+profiles = ["standard", "strict"]
+fp_risk = "low"
+description = "Phishing domains that currently resolve. Updated daily."
+
+[[list]]
 url = "https://phishing.army/download/phishing_army_blocklist_extended.txt"
 name = "Phishing Army (extended)"
 category = "phishing-scam"
@@ -225,16 +235,6 @@ licence = "no licence stated"
 profiles = ["standard", "strict"]
 fp_risk = "high"
 description = "Generated video advert hosts. Blocking these can stop videos playing."
-
-[[list]]
-url = "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt"
-name = "Phishing.Database: active domains"
-category = "phishing-scam"
-upstream = "https://github.com/mitchellkrogza/Phishing.Database"
-licence = "MIT"
-profiles = ["standard", "strict"]
-fp_risk = "low"
-description = "Phishing domains that currently resolve. Updated daily."
 
 [[list]]
 url = "https://s3.amazonaws.com/lists.disconnect.me/simple_malvertising.txt"

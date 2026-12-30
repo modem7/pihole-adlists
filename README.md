@@ -201,7 +201,7 @@ Measured 2026-12-18: 34 lists, 4,294,992 distinct domains in the standard profil
 | [KADhosts](https://raw.githubusercontent.com/PolishFiltersTeam/KADhosts/master/KADhosts.txt) | phishing-scam | 60,955 | 3,948 | medium |
 | [Matomo referrer spam (hmirror)](https://raw.githubusercontent.com/hectorm/hmirror/master/data/matomo.org-spammers/list.txt) | phishing-scam | 2,355 | 875 | low |
 | [Phishing Army (extended)](https://phishing.army/download/phishing_army_blocklist_extended.txt) | phishing-scam | 150,973 | 12,327 | low |
-| [Phishing.Database: active domains](https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/master/phishing-domains-ACTIVE.txt) | phishing-scam | 387,665 | 334,437 | low |
+| [Phishing.Database: active domains](https://phish.co.za/latest/phishing-domains-ACTIVE.txt) | phishing-scam | 387,665 | 334,437 | low |
 | [RPiList: phishing](https://v.firebog.net/hosts/RPiList-Phishing.txt) | phishing-scam | 153,858 | 3,190 | medium |
 | [StevenBlack: KADhosts copy](https://raw.githubusercontent.com/StevenBlack/hosts/master/data/KADhosts/hosts) | phishing-scam | 60,271 | 759 | low |
 | [StopForumSpam: toxic domains](https://www.stopforumspam.com/downloads/toxic_domains_whole.txt) | phishing-scam | 87,618 | 50,651 | medium |
